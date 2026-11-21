@@ -1,0 +1,22 @@
+body {
+    background-color: var(--white);
+    font-family: neuropolx;
+}
+
+.decor div:last-child{
+    background-image: url(../assets/decor2.png);
+    /* background-repeat: no-repeat; */
+    background-position: right;
+}
+
+#heading{
+    font-family: transrobotic;
+    font-size: 5rem;
+    text-align: center;
+}
+
+#introduction{
+    text-align: justify;
+    width: 80%;
+    margin: auto;
+}
