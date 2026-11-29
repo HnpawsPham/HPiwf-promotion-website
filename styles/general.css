@@ -19,19 +19,19 @@
     src: url(../fonts/neuropolx.otf);
 }
 
-/* :root{
+:root{
     --dark-blue: #071B2B;
     --white: #EEEEEE;
     --mid-blue: #167D8D;
     --light-blue: #B9E4E8;
-} */
-
+}
+/* 
 :root{
     --dark-blue: #131B2B;
     --white: #CFEAE0;
     --mid-blue: #2F4A63;
     --light-blue: #5B91A3;
-}
+} */
 
 #nav-container{
     width: 100vw;
@@ -168,4 +168,129 @@
 
 .decor div:last-child{
     border-left: 2px solid var(--dark-blue);
+}
+
+@media (max-width: 1024px) {
+    #nav {
+        padding: 0 40px;
+    }
+
+    .logo {
+        width: auto;
+        font-size: 2rem;
+    }
+
+    .menu {
+        gap: 20px;
+    }
+
+    .menu a {
+        font-size: 1.2rem;
+    }
+
+    #avt {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    #nav-container {
+        width: 100%;
+        overflow: visible;
+    }
+
+    #nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        height: auto;
+        padding: 8px 40px 14px;
+        row-gap: 4px;
+    }
+
+    #nav::before {
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            calc(100% - 20px) 100%,
+            20px 100%,
+            0 0,
+            3px 2px,
+            calc(20px + 1px) calc(100% - 2px),
+            calc(100% - 20px - 1px) calc(100% - 2px),
+            calc(100% - 3px) 2px,
+            3px 2px
+        );
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+        font-size: 1.8rem;
+    }
+
+    .decor-line {
+        display: none;
+    }
+
+    .menu {
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .menu a {
+        font-size: 1rem;
+    }
+
+    #avt {
+        position: absolute;
+        top: 10px;
+        right: 40px;
+        width: 30px;
+        height: 30px;
+    }
+
+    #main-container {
+        width: 92vw;
+    }
+
+    .section-header {
+        align-items: center;
+        padding: 12px 0;
+    }
+
+    .section-header p {
+        margin-left: 20px;
+        font-size: 1.6rem;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .section-header img {
+        margin-right: 20px;
+        height: 2.5rem;
+    }
+
+    .decor {
+        height: 3.5rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .menu {
+        gap: 12px;
+    }
+
+    .menu a {
+        font-size: 0.9rem;
+    }
+
+    .section-header p {
+        font-size: 1.3rem;
+    }
+
+    .section-header img {
+        height: 2rem;
+    }
 }

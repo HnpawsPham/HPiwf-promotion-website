@@ -17,7 +17,7 @@ body {
 }
 
 #bill-container .top{
-    background-color: var(--light-blue);
+    background-color: var(--mid-blue);
     height: 7rem;
     display: flex;
     justify-content: center;

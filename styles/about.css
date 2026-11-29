@@ -1,22 +1,309 @@
+:root {
+    --about-accent: var(--primary, #1a1a1a);
+    --about-muted: rgba(0, 0, 0, 0.55);
+    --about-line: rgba(0, 0, 0, 0.15);
+}
+
 body {
     background-color: var(--white);
     font-family: neuropolx;
+    color: black;
 }
 
-.decor div:last-child{
+.decor div:last-child {
     background-image: url(../assets/decor2.png);
-    /* background-repeat: no-repeat; */
     background-position: right;
 }
 
-#heading{
+#heading {
     font-family: transrobotic;
     font-size: 5rem;
     text-align: center;
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
 }
 
-#introduction{
+#introduction {
     text-align: justify;
     width: 80%;
+    max-width: 1000px;
     margin: auto;
+    line-height: 1.8;
+}
+
+#introduction p {
+    margin: 0 0 1rem;
+}
+
+#introduction .lead {
+    font-size: 1.25rem;
+    text-align: center;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2.5rem;
+    border-top: 2px solid black;
+    border-bottom: 2px solid black;
+}
+
+.intro-title {
+    font-family: transrobotic;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    margin: 2.5rem 0 1rem;
+    padding-left: 0.8rem;
+    border-left: 6px solid var(--about-accent);
+}
+
+.highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.highlights li {
+    text-align: left;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--about-line);
+    line-height: 1.6;
+    transition: border-color 0.2s ease;
+}
+
+.highlights li:hover {
+    border-color: black;
+}
+
+.highlights li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+#team {
+    width: 80%;
+    max-width: 1000px;
+    margin: 5rem auto 0;
+}
+
+.section-title {
+    font-family: transrobotic;
+    font-size: 2.5rem;
+    text-align: center;
+    letter-spacing: 0.05em;
+    margin-bottom: 2.5rem;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.member {
+    position: relative;
+    padding: 2rem;
+    border: 2px solid black;
+    background-color: var(--white);
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+    transition: transform 0.25s ease;
+}
+
+.member:hover {
+    transform: translateY(-4px);
+}
+
+.member::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 6px;
+    background-color: var(--about-accent);
+}
+
+.member-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+}
+
+.member-name {
+    font-family: transrobotic;
+    font-size: 1.6rem;
+    margin: 0;
+}
+
+.member-badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.35rem 0.8rem;
+    background-color: black;
+    color: var(--white);
+}
+
+.member-desc {
+    color: var(--about-muted);
+    line-height: 1.6;
+    margin: 0 0 1.5rem;
+}
+
+.group-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--about-muted);
+    margin: 1.25rem 0 0.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--about-line);
+}
+
+.tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.tags li {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid black;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tags li:hover {
+    background-color: black;
+    color: var(--white);
+}
+
+.role-table {
+    width: 100%;
+    margin-top: 3rem;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.role-table th {
+    font-family: transrobotic;
+    font-weight: normal;
+    font-size: 1.1rem;
+    padding: 0.9rem;
+    background-color: black;
+    color: var(--white);
+    letter-spacing: 0.05em;
+}
+
+.role-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--about-line);
+}
+
+.role-table td:first-child,
+.role-table th:first-child {
+    text-align: left;
+}
+
+.role-table tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.role-table small {
+    color: var(--about-muted);
+    font-size: 0.75rem;
+}
+
+.authors {
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.authors a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 2px solid var(--about-accent);
+}
+
+.authors a:hover {
+    opacity: 0.7;
+}
+
+#github-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: fit-content;
+    margin: 1.2rem auto 0;
+    padding: 0.5rem 1.2rem;
+    border: 2px solid black;
+    background-color: black;
+    color: var(--white);
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#github-link img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+#github-link:hover {
+    background-color: var(--mid-blue);
+    border-color: var(--mid-blue);
+}
+
+.credit {
+    width: 80%;
+    max-width: 1000px;
+    margin: 3rem auto 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--about-line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.2rem;
+}
+
+.credit a {
+    font-family: sans-serif;
+    font-size: 0.7rem;
+    color: var(--about-muted);
+    text-decoration: none;
+}
+
+.credit a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    #heading {
+        font-size: 3rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    #introduction,
+    #team,
+    .credit {
+        width: 90%;
+    }
+
+    #introduction .lead {
+        font-size: 1.05rem;
+        padding: 1rem;
+    }
+
+    .highlights,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
 }

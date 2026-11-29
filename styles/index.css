@@ -3,7 +3,7 @@ body {
     font-family: neuropolx;
 }
 
-.decor div:last-child{
+.decor div:last-child {
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
@@ -13,17 +13,26 @@ body {
 #brand {
     margin: auto;
     width: fit-content;
+    max-width: 90%;
+    text-align: center;
 }
 
 #brand h1 {
-    line-height: 12rem;
+    line-height: 0.85;
     font-family: transrobotic;
-    font-size: 15rem;
+    font-size: clamp(5rem, 18vw, 15rem);
     letter-spacing: 5px;
+    margin: 1rem 0 0;
+    color: black;
+    text-shadow: 6px 6px 0 var(--mid-blue);
 }
 
 #brand h3 {
     font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: left;
+    opacity: 0.75;
 }
 
 #preview-section {
@@ -50,15 +59,12 @@ body {
     border: none;
     border-bottom: 3px solid var(--dark-blue);
     border-radius: 0;
-    outline: none box-shadow none;
+    outline: none;
+    box-shadow: none;
     background: transparent;
     padding: 4px 23px 10px 0;
     cursor: pointer;
     background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23333' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 4px center;
-}
-
-#preview-section select:focus {
-    border-bottom-color: var(--light-blue);   
 }
 
 #preview-section i {
@@ -66,6 +72,10 @@ body {
     position: absolute;
     right: 40px;
     top: 50px;
+    max-width: 35%;
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.5;
 }
 
 #preview-section .img-preview {
@@ -95,7 +105,7 @@ body {
     width: 10%;
     cursor: pointer;
     height: 100%;
-    max-height: none;  
+    max-height: none;
     object-fit: cover;
     display: block;
     border-right: 2px solid var(--dark-blue);
@@ -105,7 +115,7 @@ body {
     width: 80%;
     margin: auto;
     display: flex;
-    justify-content: space-between;
+    gap: 30px;
 }
 
 .feature-row .box {
@@ -116,16 +126,111 @@ body {
     align-items: center;
     background-color: var(--mid-blue);
     width: 120px;
+    min-height: 130px;
+    padding: 10px 8px;
+    box-sizing: border-box;
 }
 
 .feature-row .box img {
-    margin-top: 10px;
-    width: 70%;
-    aspect-ratio: 1;
-    object-fit: cover;
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%) invert(85%) sepia(29%) saturate(195%) hue-rotate(138deg) brightness(95%) contrast(99%);
 }
 
 .feature-row .box p {
+    width: 98%;
+    font-size: 15px;
+    text-align: center;
     font-weight: bold;
     color: var(--white);
+}
+
+@media (max-width: 1024px) {
+    #preview-section .img-preview {
+        width: 90%;
+        height: 26rem;
+    }
+
+    .feature-row {
+        width: 90%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    #brand h1 {
+        text-shadow: 4px 4px 0 var(--light-blue);
+    }
+
+    #preview-section > br {
+        display: none;
+    }
+
+    #preview-section select,
+    #preview-section i {
+        position: static;
+        display: block;
+        width: 90%;
+        margin: 0 auto 1rem;
+    }
+
+    #preview-section select {
+        width: fit-content;
+        margin-left: 5%;
+    }
+
+    #preview-section i {
+        max-width: 90%;
+        margin-bottom: 1.5rem;
+    }
+
+    #preview-section .img-preview {
+        height: 20rem;
+        margin-bottom: 2rem;
+    }
+
+    #preview-section .img-preview .queue img {
+        width: 20%;
+    }
+
+    .feature-row {
+        gap: 15px;
+    }
+
+    .feature-row .box {
+        width: 100px;
+        min-height: 110px;
+    }
+
+    .feature-row .box img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .feature-row .box p {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    #brand h3 {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    #preview-section select {
+        font-size: 15px;
+    }
+
+    #preview-section .img-preview {
+        height: 15rem;
+    }
+
+    .feature-row .box {
+        width: calc(50% - 8px);
+    }
 }

@@ -32,19 +32,151 @@
         <br><br>
         <h1 id="heading">ABOUT US</h1>
 
-        <p id="introduction">&ensp;&ensp;&ensp;&ensp; Từ khung năng lực sang công cụ đánh giá: chuyển khung thành các
-            hoạt động nghề nghiệp có thể giao phó (EPAs),
-            kết hợp đánh giá tại nơi làm việc (mini-CEX, DOPS), rồi kiểm định độ tin cậy và độ giá trị. Ở Trung Quốc,
-            đây là hướng đang được nhấn mạnh: đánh giá hình thành tại nơi làm việc là phương pháp quan trọng để triển
-            khai giáo dục y khoa dựa trên năng lực, và EPAs cũng đáng được khai thác.
-            napstic <br><br>
-            &ensp;&ensp;&ensp;&ensp;So sánh Việt Nam – Trung Quốc: kiểm định khung năng lực trong hai bối cảnh văn hóa.
-            Đây là thế mạnh riêng của bạn khi là nghiên cứu sinh quốc tế. <br>
-            Triển khai và đánh giá hiệu quả: thiết kế chương trình đào tạo dựa trên khung, can thiệp rồi đo kết quả. Có
-            thể thêm AI hoặc mô phỏng.</p>
+        <div id="introduction">
+            <p class="lead">HPiwf is a smart, privacy-first safety ecosystem that protects elderly people and Alzheimer's
+                patients at home, and gives their families peace of mind wherever they are.</p>
 
-        <br><br><br>
-        <p>Authors: <a href="">Pham Dinh Gia Han</a>, <a href="">Vu Trung Duc</a></p>
+            <h3 class="intro-title">Why we started</h3>
+            <p>As the world's population ages, the number of people living with Alzheimer's is rising fast. They face two
+                constant risks: sudden physiological changes in heart rate, breathing and SpO₂, and accidents such as
+                falls. Today's technology leaves big gaps. Commercial smartwatches only measure vital signs and know
+                nothing about hazards at home like an open flame, a gas leak or an obstacle in the hallway. Fixed-threshold
+                fall detection raises too many false alarms during everyday activity. And patients often take their
+                wearable off, leaving a blind spot exactly when they wander off or get hurt.</p>
+
+            <h3 class="intro-title">What we built</h3>
+            <p>HPiwf connects a personal wearable with a network of home monitoring stations. The <strong>smart
+                    wristband</strong> tracks heart rate, SpO₂ and motion, has real-time GPS and its own SIM module,
+                reminds the wearer when to take medicine or go to bed, and runs an on-device AI model that detects falls.
+                The <strong>Smart Station</strong>, powered by an ESP32 with a LiPo battery and a solar panel, monitors
+                temperature, humidity, pressure, noise, rainfall and air quality with built-in AI, and links over Bluetooth
+                to the <strong>Kitchen</strong> station (fire, gas), the <strong>Door</strong> station (obstacles,
+                vibration) and a <strong>bathroom beacon</strong>. Emergency alerts reach the family's phones in real time
+                over MQTT, and the companion app lets several caregivers adjust safety thresholds remotely and stay in
+                sync.</p>
+
+            <h3 class="intro-title">What makes us different</h3>
+            <ul class="highlights">
+                <li><strong>Dual safety:</strong> vital signs and home hazards are monitored together in one system.</li>
+                <li><strong>Privacy first:</strong> smart sensors instead of cameras, so elders live freely without
+                    feeling watched.</li>
+                <li><strong>Removal alert:</strong> an emergency alert is sent the moment the wristband is taken off.</li>
+                <li><strong>Fewer false alarms:</strong> AI trained on real motion data tells a real fall from daily
+                    activity.</li>
+                <li><strong>Affordable:</strong> built on common, durable microcontrollers that families can afford.</li>
+            </ul>
+
+            <h3 class="intro-title">Our mission</h3>
+            <p>We want to help elderly people live confidently and independently in the place they know best, lift the
+                worry off the shoulders of busy caregivers, and contribute to a more accessible digital healthcare
+                future.</p>
+        </div>
+
+        <section id="team">
+            <h2 class="section-title">OUR TEAM</h2>
+
+            <div class="team-grid">
+                <article class="member" id="han">
+                    <div class="member-head">
+                        <h3 class="member-name">Pham Dinh Gia Han</h3>
+                        <span class="member-badge">Main Code</span>
+                    </div>
+                    <p class="member-desc">Builds the source code and the demo product, from hardware to web, app and
+                        machine-learning model.</p>
+
+                    <h4 class="group-title">Source code &amp; Demo product</h4>
+                    <ul class="tags">
+                        <li>Source code</li>
+                        <li>Demo product assembly &amp; soldering</li>
+                        <li>ML model training</li>
+                    </ul>
+
+                    <h4 class="group-title">Roles</h4>
+                    <ul class="tags">
+                        <li>Designer (Web &amp; App)</li>
+                        <li>Developer</li>
+                        <li>Tester</li>
+                        <li>Data Analyst</li>
+                        <li>ML Engineer</li>
+                        <li>Technical Staff</li>
+                        <li>Marketing Staff</li>
+                    </ul>
+                </article>
+
+                <article class="member" id="duc">
+                    <div class="member-head">
+                        <h3 class="member-name">Vu Trung Duc</h3>
+                        <span class="member-badge">Main Promote</span>
+                    </div>
+                    <p class="member-desc">Brings the product to people: promotion, user research and product casing
+                        design.</p>
+
+                    <h4 class="group-title">Source code &amp; Demo product</h4>
+                    <ul class="tags">
+                        <li>Product casing design</li>
+                        <li>Feedback &amp; suggestions</li>
+                    </ul>
+
+                    <h4 class="group-title">Roles</h4>
+                    <ul class="tags">
+                        <li>Marketing Staff</li>
+                        <li>Tester</li>
+                        <li>Data Analyst</li>
+                        <li>User needs survey</li>
+                        <li>Support</li>
+                    </ul>
+                </article>
+            </div>
+
+            <table class="role-table">
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Gia Han</th>
+                        <th>Trung Duc</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Source code</td><td>✔</td><td></td></tr>
+                    <tr><td>Demo product</td><td>✔</td><td>✔ <small>(casing)</small></td></tr>
+                    <tr><td>Designer</td><td>✔ <small>(web, app)</small></td><td>✔ <small>(casing)</small></td></tr>
+                    <tr><td>Developer</td><td>✔</td><td></td></tr>
+                    <tr><td>Tester</td><td>✔</td><td>✔</td></tr>
+                    <tr><td>Data Analyst</td><td>✔</td><td>✔</td></tr>
+                    <tr><td>ML Training</td><td>✔</td><td></td></tr>
+                    <tr><td>Technical Staff</td><td>✔</td><td></td></tr>
+                    <tr><td>Marketing Staff</td><td>✔</td><td>✔</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <p class="authors">Authors: <a href="#han">Pham Dinh Gia Han</a>, <a href="#duc">Vu Trung Duc</a></p>
+
+        <a id="github-link" href="https://github.com/HnpawsPham" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/github.png" alt="GitHub">
+            <span>HnpawsPham</span>
+        </a>
+
+        <div class="credit">
+            <a href="https://www.flaticon.com/free-icons/geolocation" title="geolocation icons">Geolocation icons created by Didin jpr - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/gas-cylinder" title="gas cylinder icons">Gas cylinder icons created by PIXARTIST - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/alarm" title="alarm icons">Alarm icons created by Pixel perfect - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/accident" title="accident icons">Accident icons created by meaicon - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/frequency" title="frequency icons">Frequency icons created by Stockio - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/oxygen" title="oxygen icons">Oxygen icons created by Magnific - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/area" title="area icons">Area icons created by Magnific - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/obstacle" title="obstacle icons">Obstacle icons created by bsd - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/vibration" title="vibration icons">Vibration icons created by orvipixel - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/wind" title="wind icons">Wind icons created by Tanah Basah - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/temperature" title="temperature icons">Temperature icons created by meaicon - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/humidity" title="humidity icons">Humidity icons created by Muhammad Yafinuha - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/noise" title="noise icons">Noise icons created by Magnific - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/pressure" title="pressure icons">Pressure icons created by Abdul-Aziz - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/rain" title="rain icons">Rain icons created by meaicon - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/severe-weather" title="severe weather icons">Severe weather icons created by Magnific - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/beacon" title="beacon icons">Beacon icons created by Ajmal Naha - Flaticon</a>
+            <a href="https://www.flaticon.com/free-icons/gas" title="gas icons">Gas icons created by alkhalifi design - Flaticon</a>
+        </div>
     </div>
 </body>
 

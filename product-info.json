@@ -1,0 +1,88 @@
+{
+    "home-station": {
+        "name": "Home station",
+        "overview": "The solar-backed central hub that monitors your home environment with on-device AI and links every safety station together.",
+        "main-img": "",
+        "price": 399999,
+        "description": [
+            "Powered by an ESP32 microcontroller, this central hub integrates a comprehensive 6-in-1 environmental sensor array—continuously tracking temperature, humidity, atmospheric pressure, ambient noise, rainfall, and air quality.",
+            "Engineered for uninterrupted, off-grid reliability, the system runs on a dual-power architecture that seamlessly combines a rechargeable LiPo battery with solar energy harvesting.",
+            "At its core, an embedded edge AI model processes environmental data in real time, while local Bluetooth connectivity unifies your entire home safety network—linking directly to the Kitchen Station (fire and gas detection), Door Station (ultrasonic obstacle and vibration sensing), and Bathroom Beacon for complete peace of mind."
+        ],
+        "features": {
+            "Air quality": "./assets/home/air-quality.png",
+            "Temp": "./assets/home/temperature.png",
+            "Humidity": "./assets/home/humidity.png",
+            "Noise": "./assets/home/noise.png",
+            "Air pressure": "./assets/home/air-pressure.png",
+            "Rain level": "./assets/home/rain.png",
+            "Weather type": "./assets/home/weather-type.png"
+        },
+        "preview-img": []
+    },
+    "kitchen-device": {
+        "name": "Kitchen device",
+        "overview": "Camera-free flame and gas-leak detection that alerts caregivers instantly.",
+        "main-img": "",
+        "price": 299999,
+        "description": [
+            "Built on an Arduino microcontroller, the Kitchen Station integrates specialized flame and gas-leak sensors to provide continuous fire safety without relying on intrusive cameras—preserving complete visual privacy for residents.",
+            "Operating as a dedicated peripheral node within the Smart Station ecosystem, it performs local edge preprocessing for instant hazard detection and links wirelessly via Bluetooth (Classic/BLE) to the central ESP32 Master Hub for low-power, wire-free deployment.",
+            "Upon detecting abnormal flames or gas leaks, the station triggers immediate local alarms and relays alerts through the hub to the Flutter mobile app via MQTT, eliminating kitchen blind spots for seniors and Alzheimer's patients while allowing caregivers to remotely calibrate flame thresholds, toggle device power, or silence alarms."
+        ],
+        "features": {
+            "Flame": "../assets/kitchen/flame.png",
+            "Gas": "../assets/kitchen/gas.png"
+        },
+        "preview-img": []
+    },
+    "door-device": {
+        "name": "Door device",
+        "overview": "Detects doorway obstacles and abnormal impacts to help prevent falls, without cameras.",
+        "main-img": "",
+        "price": 299999,
+        "description": [
+            "Built on an Arduino microcontroller, the Door Device integrates ultrasonic obstacle and vibration/impact sensors alongside an on-site buzzer to prevent doorway hazards without relying on intrusive cameras—preserving complete visual privacy for residents.",
+            "Operating as a dedicated peripheral node within the Smart Station ecosystem, it performs local edge preprocessing for instant threat detection and links wirelessly via Bluetooth Classic to the central ESP32 Master Hub for low-power, wire-free installation around bedroom entrances.",
+            "Upon detecting pathway obstructions or abnormal door impacts, the device triggers immediate local alerts and relays real-time notifications through the hub to the Flutter mobile app via MQTT, reducing fall risks for seniors and Alzheimer's patients while allowing caregivers to remotely calibrate doorway width thresholds, toggle device power, or switch to emergency-only obstruction alerts."
+        ],
+        "features": {
+            "Vibration": "../assets/door/vibration.png",
+            "Obstacle": "../assets/door/obstacle.png"
+        },
+        "preview-img": []
+    },
+    "wristband": {
+        "name": "Wristband",
+        "overview": "A wearable that tracks vitals and GPS, detects falls with AI, and alerts family the moment it is removed.",
+        "main-img": "",
+        "price": 699999,
+        "description": [
+            "Housed in a compact plastic enclosure with a rechargeable LiPo battery circuit, the Wristband integrates vital-sign sensors (heart rate, respiratory rate, and SpO2), a 6-axis MPU-6050 IMU, a built-in speaker, and independent GPS and cellular SIM modules for 24/7 continuous health tracking and outdoor location monitoring.",
+            "Powered by lightweight ONNX-compiled XGBoost and HistGradientBoosting models trained on 235 real-world motion samples, its embedded AI achieves up to 97% accuracy in real-time fall detection—filtering out everyday arm-swing noise to eliminate false alarms—while using BLE beacons near bathrooms to play audio reminders for device removal before water exposure.",
+            "Utilizing tiered BLE and MQTT connectivity to sync vitals, GPS location, and alerts with the Cloud Server and Flutter mobile app, the wristband automatically triggers caregiver alarms if an Alzheimer's patient removes the device and plays scheduled voice reminders for medication and bedtime routines."
+        ],
+        "features": {
+            "Fall": "../assets/wristband/fall.png",
+            "GPS": "../assets/wristband/gps.png",
+            "SPO2": "../assets/wristband/oxygen.png",
+            "Heartbeat": "../assets/wristband/heartbeat.png",
+            "Reminder": "../assets/wristband/reminder.png",
+            "Geofence": "../assets/wristband/geofencing.png"
+        },
+        "preview-img": []
+    },
+    "beacon": {
+        "name": "Beacon",
+        "overview": "A small Bluetooth beacon that tells the system when the wristband is near a key spot, like the bathroom.",
+        "main-img": "",
+        "price": 59999,
+        "description": [
+            "Detects how far wristband is compare to beacon's place"
+        ],
+        "features": {
+            "BLE": "../assets/beacon.png"
+        },
+        "preview-img": []
+    }
+}
