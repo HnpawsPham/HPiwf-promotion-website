@@ -2,7 +2,7 @@
     "home-station": {
         "name": "Home station",
         "overview": "The solar-backed central hub that monitors your home environment with on-device AI and links every safety station together.",
-        "main-img": "",
+        "main-img": "./assets/home/main-img.jpg",
         "price": 399999,
         "description": [
             "Powered by an ESP32 microcontroller, this central hub integrates a comprehensive 6-in-1 environmental sensor array—continuously tracking temperature, humidity, atmospheric pressure, ambient noise, rainfall, and air quality.",
@@ -18,12 +18,12 @@
             "Rain level": "./assets/home/rain.png",
             "Weather type": "./assets/home/weather-type.png"
         },
-        "preview-img": []
+        "preview-img": ["./assets/home/1.jpg"]
     },
     "kitchen-device": {
         "name": "Kitchen device",
         "overview": "Camera-free flame and gas-leak detection that alerts caregivers instantly.",
-        "main-img": "",
+        "main-img": "./assets/kitchen/main-img.jpg",
         "price": 299999,
         "description": [
             "Built on an Arduino microcontroller, the Kitchen Station integrates specialized flame and gas-leak sensors to provide continuous fire safety without relying on intrusive cameras—preserving complete visual privacy for residents.",
@@ -34,12 +34,12 @@
             "Flame": "../assets/kitchen/flame.png",
             "Gas": "../assets/kitchen/gas.png"
         },
-        "preview-img": []
+        "preview-img": ["./assets/kitchen/1.jpg", "./assets/kitchen/2.jpg"]
     },
     "door-device": {
         "name": "Door device",
         "overview": "Detects doorway obstacles and abnormal impacts to help prevent falls, without cameras.",
-        "main-img": "",
+        "main-img": "./assets/door/main-img.jpg",
         "price": 299999,
         "description": [
             "Built on an Arduino microcontroller, the Door Device integrates ultrasonic obstacle and vibration/impact sensors alongside an on-site buzzer to prevent doorway hazards without relying on intrusive cameras—preserving complete visual privacy for residents.",
@@ -50,12 +50,12 @@
             "Vibration": "../assets/door/vibration.png",
             "Obstacle": "../assets/door/obstacle.png"
         },
-        "preview-img": []
+        "preview-img": ["./assets/door/1.jpg", "./assets/door/2.jpg", "./assets/door/3.jpg", "./assets/door/4.jpg"]
     },
     "wristband": {
         "name": "Wristband",
         "overview": "A wearable that tracks vitals and GPS, detects falls with AI, and alerts family the moment it is removed.",
-        "main-img": "",
+        "main-img": "./assets/wristband/main-img.jpg",
         "price": 699999,
         "description": [
             "Housed in a compact plastic enclosure with a rechargeable LiPo battery circuit, the Wristband integrates vital-sign sensors (heart rate, respiratory rate, and SpO2), a 6-axis MPU-6050 IMU, a built-in speaker, and independent GPS and cellular SIM modules for 24/7 continuous health tracking and outdoor location monitoring.",
@@ -70,7 +70,7 @@
             "Reminder": "../assets/wristband/reminder.png",
             "Geofence": "../assets/wristband/geofencing.png"
         },
-        "preview-img": []
+        "preview-img": ["./assets/wristband/1.jpg","./assets/wristband/2.jpg", "./assets/wristband/3.jpg"]
     },
     "beacon": {
         "name": "Beacon",

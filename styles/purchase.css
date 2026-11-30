@@ -3,20 +3,20 @@ body {
     font-family: neuropolx;
 }
 
-.slogan{
+.slogan {
     text-align: center;
     font-family: transrobotic;
-    font-size: 60px;
+    font-size: clamp(32px, 7vw, 60px);
     font-style: italic;
 }
 
-#bill-container{
+#bill-container {
     width: 70%;
     margin: auto;
     border: 2px solid var(--dark-blue);
 }
 
-#bill-container .top{
+#bill-container .top {
     background-color: var(--mid-blue);
     height: 7rem;
     display: flex;
@@ -25,7 +25,7 @@ body {
     border-bottom: 2px solid var(--dark-blue);
 }
 
-#bill-container .top .product-select{
+#bill-container .top .product-select {
     color: var(--dark-blue);
     width: 80%;
     height: 100%;
@@ -36,23 +36,49 @@ body {
     text-align: center;
 }
 
-#bill-container .top .product-select p{
+#bill-container .top .product-select p {
     font-size: 1.5rem;
+    margin: 0;
 }
 
-#bill-container .top .product-select b{
+#bill-container .top .product-select select {
     font-family: stainless;
     font-size: 3rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    text-align-last: center;
+    color: var(--dark-blue);
+    max-width: 100%;
+
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+
+    border: none;
+    border-radius: 0;
+    outline: none;
+    cursor: pointer;
+    padding: 0 2.2rem 0 0;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12'%3E%3Cpath d='M1 1l8 8 8-8' stroke='%23333' stroke-width='2.5' fill='none'/%3E%3C/svg%3E") no-repeat right 4px center;
 }
 
-#bill-container .top img{
+#bill-container .top .product-select select option {
+    font-family: neuropolx;
+    font-size: 16px;
+    text-transform: none;
+    color: black;
+    background-color: var(--white);
+}
+
+#bill-container .top img {
     border-left: 2px solid var(--dark-blue);
     width: 20%;
     height: 100%;
     object-fit: cover;
 }
 
-#bill-container .price{
+#bill-container .price {
     background-color: var(--dark-blue);
     color: var(--white);
     height: 2.5rem;
@@ -62,27 +88,207 @@ body {
     font-size: 20px;
 }
 
-#bill-container .price span{
+#bill-container .price span {
     margin-left: 20px;
 }
 
-#bill-container .price i{
+#bill-container .price i {
     text-align: right;
     margin-right: 20px;
 }
 
-#bill-container .body{
+#bill-container .body {
     width: 100%;
-    height: 10rem;
+    min-height: 22rem;
+    display: flex;
 }
 
-#bill-container .body .preview{
+#bill-container .body .preview {
     width: 30%;
-    height: 100%;
-    border-right: 2px solid var(--dark-blue);
+    max-height: 30rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
 }
 
-#bill-container .body .info{
+#bill-container .body .preview img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+    cursor: zoom-in;
+    border-bottom: 2px solid var(--dark-blue);
+    transition: filter 0.2s;
+}
+
+#bill-container .body .preview img:last-child {
+    border-bottom: none;
+}
+
+#bill-container .body .preview img:hover {
+    filter: brightness(0.85);
+}
+
+#img-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+    cursor: zoom-out;
+}
+
+#img-popup.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#img-popup img {
+    max-width: min(90vw, 640px);
+    max-height: 75vh;
+    object-fit: contain;
+    border: 2px solid var(--dark-blue);
+    background-color: var(--white);
+    box-shadow: 6px 6px 0 var(--mid-blue);
+    cursor: default;
+    transform: scale(0.95);
+    transition: transform 0.2s;
+}
+
+#img-popup.show img {
+    transform: scale(1);
+}
+
+#img-popup button {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--white);
+    background-color: var(--dark-blue);
+    border: none;
+    cursor: pointer;
+}
+
+#bill-container .body .info {
     width: 70%;
-    height: 100%;
+    border-left: 2px solid var(--dark-blue);
+    padding: 1.5rem 2rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+#bill-container .body .info .desc {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+#bill-container .body .info p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: justify;
+    opacity: 0.85;
+}
+
+#bill-container .body .info .add-to-cart {
+    margin-top: auto;
+    align-self: flex-end;
+    height: 2.8rem;
+    padding: 0 2rem;
+    font-family: neuropolx;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+    background-color: var(--dark-blue);
+    border: 2px solid var(--dark-blue);
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--mid-blue);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+#bill-container .body .info .add-to-cart:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--mid-blue);
+}
+
+#bill-container .body .info .add-to-cart:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+@media (max-width: 1024px) {
+    #bill-container {
+        width: 90%;
+    }
+
+    #bill-container .top .product-select select {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    #bill-container .top {
+        height: 6rem;
+    }
+
+    #bill-container .top .product-select p {
+        font-size: 1.1rem;
+    }
+
+    #bill-container .top .product-select select {
+        font-size: 1.6rem;
+        padding-right: 1.6rem;
+    }
+
+    #bill-container .top img {
+        width: 30%;
+    }
+
+    #bill-container .price {
+        font-size: 16px;
+    }
+
+    #bill-container .body {
+        flex-direction: column;
+    }
+
+    #bill-container .body .preview,
+    #bill-container .body .info {
+        width: 100%;
+    }
+
+    #bill-container .body .preview {
+        max-height: 22rem;
+    }
+
+    #bill-container .body .info {
+        border-left: none;
+        border-top: 2px solid var(--dark-blue);
+        padding: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #bill-container .top .product-select select {
+        font-size: 1.25rem;
+    }
+
+    #bill-container .body .info .add-to-cart {
+        align-self: stretch;
+    }
 }

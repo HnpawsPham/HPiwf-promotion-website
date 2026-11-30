@@ -22,30 +22,35 @@
         </nav>
     </div>
 
-   <div id="main-container">
+    <div id="main-container">
         <br><br>
         <h1 class="slogan">Fast. Smart. Seamless.</h1>
-        <br><br><br>
+        <br><br>
 
         <div id="bill-container">
             <div class="top">
                 <div class="product-select">
                     <p>HPiwf</p>
-                    <b>DOOR DEVICE</b>  
+                    <select id="product-selection"></select>
                 </div>
                 <img src="./assets/tmp.png" alt="">
             </div>
             <div class="price">
                 <span>Price:</span>
-                <i>9999$</i>
+                <i>0₫</i>
             </div>
             <div class="body">
                 <div class="preview"></div>
-                <div class="info"></div>
+                <div class="info">
+                    <div class="desc"></div>
+                    <button class="add-to-cart">Add to cart</button>
+                </div>
             </div>
         </div>
+        <br><br><br>
     </div>
 
+    <script type="module" src="./scripts/purchase.js"></script>
 </body>
 
 </html>
