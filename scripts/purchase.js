@@ -1,6 +1,6 @@
-async function loadProductInfo() {
+async function loadJSON(URL) {
   try {
-    const res = await fetch("./product-info.json");
+    const res = await fetch(URL);
     if (!res.ok) throw new Error(res.status);
     return await res.json();
   }
@@ -10,18 +10,33 @@ async function loadProductInfo() {
   }
 }
 
+const PRODUCT_JSON_URL = "./product-info.json";
+const SERVICE_JSON_URL = "./service.json";
+
 const NO_IMG = "./assets/tmp.png";
 
+const billContainer = document.getElementById("bill-container");
 const productSelector = document.getElementById("product-selection");
 const topImg = document.querySelector("#bill-container .top img");
 const priceText = document.querySelector("#bill-container .price i");
 const previewBox = document.querySelector("#bill-container .preview");
 const descriptionText = document.querySelector("#bill-container .info .desc");
+const serviceList = document.getElementById("service-list");
 
-const productInfo = await loadProductInfo();
+const [productInfo, serviceInfo] = await Promise.all([
+  loadJSON(PRODUCT_JSON_URL),
+  loadJSON(SERVICE_JSON_URL)
+]);
 
 function formatPrice(value) {
   return value.toLocaleString("vi-VN") + "₫";
+}
+
+function create(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
 }
 
 function loadOpts() {
@@ -63,6 +78,21 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closePopup();
 });
 
+const splash = create("p", "splash");
+splash.hidden = true;
+billContainer?.appendChild(splash);
+
+function loadSplash(product) {
+  const message = product["special-message"];
+  splash.hidden = !message;
+  if (!message) return;
+
+  splash.textContent = message;
+  splash.classList.remove("pop");
+  void splash.offsetWidth;
+  splash.classList.add("pop");
+}
+
 function renderPreview(product) {
   const imgs = (product["preview-img"] || []).filter(Boolean);
   if (imgs.length === 0) imgs.push(product["main-img"] || NO_IMG);
@@ -97,10 +127,61 @@ function loadProduct() {
 
   renderPreview(product);
   loadDesc(product);
+  loadSplash(product);
+}
+
+function buildServiceCard(id, service) {
+  const card = create("div", "service-card");
+
+  if (service.badge) card.append(create("span", "badge", service.badge));
+
+  const head = create("div", "head");
+  head.append(
+    create("p", "", "HPiwf"),
+    create("h2", "", service.name),
+    create("i", "", service.overview)
+  );
+
+  const price = create("div", "price");
+  const value = create("i", "", formatPrice(service.price));
+  if (service.unit) value.append(create("small", "", " " + service.unit));
+  price.append(create("span", "", "Price:"), value);
+
+  const body = create("div", "body");
+
+  const desc = create("div", "desc");
+  for (const text of service.description) desc.append(create("p", "", text));
+  body.append(desc);
+
+  if (service.perks?.length) {
+    const perks = create("ul", "perks");
+    for (const text of service.perks) perks.append(create("li", "", text));
+    body.append(perks);
+  }
+
+  if (service.note) body.append(create("p", "note", service.note));
+
+  const button = create("button", "subscribe", "Subscribe");
+  button.dataset.service = id;
+  body.append(button);
+
+  card.append(head, price, body);
+  return card;
+}
+
+function loadServices() {
+  serviceList.replaceChildren();
+  for (const [id, service] of Object.entries(serviceInfo)) {
+    serviceList.appendChild(buildServiceCard(id, service));
+  }
 }
 
 if (productInfo && productSelector) {
   loadOpts();
   loadProduct();
   productSelector.addEventListener("change", loadProduct);
+}
+
+if (serviceInfo && serviceList) {
+  loadServices();
 }

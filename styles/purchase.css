@@ -11,9 +11,57 @@ body {
 }
 
 #bill-container {
+    position: relative;
     width: 70%;
     margin: auto;
     border: 2px solid var(--dark-blue);
+}
+
+#bill-container .splash {
+    position: absolute;
+    top: 5rem;
+    right: calc(20% + 1.5rem);
+    z-index: 2;
+    margin: 0;
+    font-family: neuropolx;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    color: #ffff00;
+    text-shadow: 2px 2px 0 #3f3f00;
+    transform: rotate(-15deg);
+    transform-origin: center;
+    pointer-events: none;
+    animation: splash-pulse 0.5s ease-in-out infinite alternate;
+}
+
+#bill-container .splash[hidden] {
+    display: none;
+}
+
+#bill-container .splash.pop {
+    animation: splash-in 0.35s ease-out, splash-pulse 0.5s ease-in-out 0.35s infinite alternate;
+}
+
+@keyframes splash-pulse {
+    from {
+        transform: rotate(-15deg) scale(1);
+    }
+
+    to {
+        transform: rotate(-15deg) scale(1.1);
+    }
+}
+
+@keyframes splash-in {
+    from {
+        transform: rotate(-15deg) scale(0);
+    }
+
+    to {
+        transform: rotate(-15deg) scale(1);
+    }
 }
 
 #bill-container .top {
@@ -231,6 +279,196 @@ body {
     box-shadow: none;
 }
 
+#service-section {
+    width: 70%;
+    margin: 5rem auto 4rem;
+}
+
+#service-section .section-title {
+    font-family: transrobotic;
+    line-height: 0;
+    font-size: 5rem;
+    text-align: center;
+}
+
+#service-section .section-sub {
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    opacity: 0.75;
+    margin: 3.5rem 0 2.2rem;
+}
+
+#service-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    align-items: stretch;
+}
+
+.assurance {
+    text-align: center;
+    border-top: 2px solid black;
+    padding: 20px;
+    background-color: var(--dark-blue);
+    font-family: transrobotic;
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: var(--white);
+}
+
+.service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--dark-blue);
+    background-color: var(--white);
+}
+
+.service-card .badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 2;
+    font-family: neuropolx;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    color: #ffff00;
+    text-shadow: 2px 2px 0 #3f3f00;
+    pointer-events: none;
+    animation: badge-pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes badge-pulse {
+    from {
+        transform: rotate(5deg) scale(1);
+    }
+
+    to {
+        transform: rotate(10deg) scale(1.1);
+    }
+}
+
+.service-card .head {
+    background-color: var(--mid-blue);
+    color: var(--dark-blue);
+    border-bottom: 2px solid var(--dark-blue);
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+}
+
+.service-card .head p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.service-card .head h2 {
+    margin: 0.2rem 0 0.5rem;
+    font-family: stainless;
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    text-transform: uppercase;
+}
+
+.service-card .head i {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.service-card .price {
+    background-color: var(--dark-blue);
+    color: var(--white);
+    min-height: 2.5rem;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+}
+
+.service-card .price small {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.service-card .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 1.5rem;
+}
+
+.service-card .desc {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.service-card .desc p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    opacity: 0.85;
+}
+
+.service-card .perks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.service-card .perks li {
+    padding: 4px 10px;
+    border: 2px solid var(--dark-blue);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--dark-blue);
+}
+
+.service-card .note {
+    margin: 0;
+    padding: 4px 0 4px 12px;
+    border-left: 3px solid var(--mid-blue);
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.service-card .subscribe {
+    margin-top: auto;
+    align-self: flex-end;
+    height: 2.8rem;
+    padding: 0 2rem;
+    font-family: neuropolx;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+    background-color: var(--dark-blue);
+    border: 2px solid var(--dark-blue);
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--mid-blue);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.service-card .subscribe:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--mid-blue);
+}
+
+.service-card .subscribe:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
 @media (max-width: 1024px) {
     #bill-container {
         width: 90%;
@@ -238,6 +476,14 @@ body {
 
     #bill-container .top .product-select select {
         font-size: 2.2rem;
+    }
+
+    #service-section {
+        width: 90%;
+    }
+
+    #service-list {
+        gap: 1.5rem;
     }
 }
 
@@ -257,6 +503,12 @@ body {
 
     #bill-container .top img {
         width: 30%;
+    }
+
+    #bill-container .splash {
+        top: 4.5rem;
+        right: calc(30% + 0.4rem);
+        font-size: 14px;
     }
 
     #bill-container .price {
@@ -281,6 +533,37 @@ body {
         border-top: 2px solid var(--dark-blue);
         padding: 1.2rem;
     }
+
+    #service-section {
+        margin: 3.5rem auto 3rem;
+    }
+
+    #service-list {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+    }
+
+    .service-card {
+        box-shadow: 5px 5px 0 var(--mid-blue);
+    }
+
+    .service-card .head {
+        padding: 1.6rem 1.2rem 1rem;
+    }
+
+    .service-card .badge {
+        top: 0.5rem;
+        right: 0.6rem;
+        font-size: 13px;
+    }
+
+    .service-card .price {
+        font-size: 16px;
+    }
+
+    .service-card .body {
+        padding: 1.2rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -288,7 +571,17 @@ body {
         font-size: 1.25rem;
     }
 
-    #bill-container .body .info .add-to-cart {
+    #bill-container .body .info .add-to-cart,
+    .service-card .subscribe {
         align-self: stretch;
+    }
+
+    .service-card .perks li {
+        font-size: 11px;
+    }
+
+    #bill-container .splash {
+        font-size: 12px;
+        letter-spacing: 0.5px;
     }
 }

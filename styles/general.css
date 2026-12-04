@@ -131,6 +131,7 @@
     justify-content: space-between;
     max-height: 5rem;
     padding: 20px 0;
+    background-color: var(--mid-blue);
     border-top: 2px solid var(--dark-blue);
     border-bottom: 2px solid var(--dark-blue);
 }

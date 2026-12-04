@@ -1,0 +1,36 @@
+{
+    "maintenance-plan": {
+        "name": "Maintenance Plan",
+        "overview": "Your first month is on us. After that, a small monthly fee keeps every alert flowing.",
+        "badge": "1st month free!",
+        "price": 149999,
+        "unit": "/ month",
+        "description": [
+            "Every HPiwf system comes with one month of free maintenance. During that month, your health records, location history and alert logs are stored in our cloud, and every warning is delivered instantly to your phone.",
+            "From the second month, a subscription is required to keep the system sending alerts. Your fee goes directly toward running the servers and the alert system behind HPiwf. As more families join, the cost is shared across more users, so the monthly price goes down for everyone."
+        ],
+        "perks": [
+            "Free first month",
+            "Cloud storage",
+            "Instant alerts",
+            "Health & alert history"
+        ],
+        "note": "Without an active plan, alerts are no longer sent to your phone. Mobile data is not included: the wristband needs its own 4G SIM plan."
+    },
+    "emergency-support": {
+        "name": "Emergency Assistance",
+        "overview": "Help arrives when family can't get there in time.",
+        "price": 499999,
+        "unit": "/ month",
+        "description": [
+            "An alarm goes off, maybe a fall, a fire or a gas leak, but you are at work, stuck in traffic or in another city. With Emergency Assistance, our support team steps in to help your loved one right away, so they are never left waiting alone.",
+            "The service works with alerts from every HPiwf station and the wristband, giving your family a backup plan for the moments that matter most."
+        ],
+        "perks": [
+            "Fast response",
+            "Fall, fire & gas alerts",
+            "Peace of mind"
+        ],
+        "note": ""
+    }
+}

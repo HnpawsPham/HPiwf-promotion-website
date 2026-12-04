@@ -3,7 +3,7 @@
         "name": "Home station",
         "overview": "The solar-backed central hub that monitors your home environment with on-device AI and links every safety station together.",
         "main-img": "./assets/home/main-img.jpg",
-        "price": 399999,
+        "price": 899999,
         "description": [
             "Powered by an ESP32 microcontroller, this central hub integrates a comprehensive 6-in-1 environmental sensor array—continuously tracking temperature, humidity, atmospheric pressure, ambient noise, rainfall, and air quality.",
             "Engineered for uninterrupted, off-grid reliability, the system runs on a dual-power architecture that seamlessly combines a rechargeable LiPo battery with solar energy harvesting.",
@@ -18,71 +18,118 @@
             "Rain level": "./assets/home/rain.png",
             "Weather type": "./assets/home/weather-type.png"
         },
-        "preview-img": ["./assets/home/1.jpg"]
+        "preview-img": [
+            "./assets/home/1.jpg"
+        ]
     },
     "kitchen-device": {
         "name": "Kitchen device",
         "overview": "Camera-free flame and gas-leak detection that alerts caregivers instantly.",
         "main-img": "./assets/kitchen/main-img.jpg",
-        "price": 299999,
+        "price": 499999,
         "description": [
             "Built on an Arduino microcontroller, the Kitchen Station integrates specialized flame and gas-leak sensors to provide continuous fire safety without relying on intrusive cameras—preserving complete visual privacy for residents.",
             "Operating as a dedicated peripheral node within the Smart Station ecosystem, it performs local edge preprocessing for instant hazard detection and links wirelessly via Bluetooth (Classic/BLE) to the central ESP32 Master Hub for low-power, wire-free deployment.",
             "Upon detecting abnormal flames or gas leaks, the station triggers immediate local alarms and relays alerts through the hub to the Flutter mobile app via MQTT, eliminating kitchen blind spots for seniors and Alzheimer's patients while allowing caregivers to remotely calibrate flame thresholds, toggle device power, or silence alarms."
         ],
         "features": {
-            "Flame": "../assets/kitchen/flame.png",
-            "Gas": "../assets/kitchen/gas.png"
+            "Flame": "./assets/kitchen/flame.png",
+            "Gas": "./assets/kitchen/gas.png"
         },
-        "preview-img": ["./assets/kitchen/1.jpg", "./assets/kitchen/2.jpg"]
+        "preview-img": [
+            "./assets/kitchen/1.jpg",
+            "./assets/kitchen/2.jpg"
+        ]
     },
     "door-device": {
         "name": "Door device",
         "overview": "Detects doorway obstacles and abnormal impacts to help prevent falls, without cameras.",
         "main-img": "./assets/door/main-img.jpg",
-        "price": 299999,
+        "price": 499999,
         "description": [
             "Built on an Arduino microcontroller, the Door Device integrates ultrasonic obstacle and vibration/impact sensors alongside an on-site buzzer to prevent doorway hazards without relying on intrusive cameras—preserving complete visual privacy for residents.",
             "Operating as a dedicated peripheral node within the Smart Station ecosystem, it performs local edge preprocessing for instant threat detection and links wirelessly via Bluetooth Classic to the central ESP32 Master Hub for low-power, wire-free installation around bedroom entrances.",
             "Upon detecting pathway obstructions or abnormal door impacts, the device triggers immediate local alerts and relays real-time notifications through the hub to the Flutter mobile app via MQTT, reducing fall risks for seniors and Alzheimer's patients while allowing caregivers to remotely calibrate doorway width thresholds, toggle device power, or switch to emergency-only obstruction alerts."
         ],
         "features": {
-            "Vibration": "../assets/door/vibration.png",
-            "Obstacle": "../assets/door/obstacle.png"
+            "Vibration": "./assets/door/vibration.png",
+            "Obstacle": "./assets/door/obstacle.png"
         },
-        "preview-img": ["./assets/door/1.jpg", "./assets/door/2.jpg", "./assets/door/3.jpg", "./assets/door/4.jpg"]
+        "preview-img": [
+            "./assets/door/1.jpg",
+            "./assets/door/2.jpg",
+            "./assets/door/3.jpg",
+            "./assets/door/4.jpg"
+        ]
     },
     "wristband": {
         "name": "Wristband",
         "overview": "A wearable that tracks vitals and GPS, detects falls with AI, and alerts family the moment it is removed.",
         "main-img": "./assets/wristband/main-img.jpg",
-        "price": 699999,
+        "price": 1399999,
         "description": [
             "Housed in a compact plastic enclosure with a rechargeable LiPo battery circuit, the Wristband integrates vital-sign sensors (heart rate, respiratory rate, and SpO2), a 6-axis MPU-6050 IMU, a built-in speaker, and independent GPS and cellular SIM modules for 24/7 continuous health tracking and outdoor location monitoring.",
             "Powered by lightweight ONNX-compiled XGBoost and HistGradientBoosting models trained on 235 real-world motion samples, its embedded AI achieves up to 97% accuracy in real-time fall detection—filtering out everyday arm-swing noise to eliminate false alarms—while using BLE beacons near bathrooms to play audio reminders for device removal before water exposure.",
             "Utilizing tiered BLE and MQTT connectivity to sync vitals, GPS location, and alerts with the Cloud Server and Flutter mobile app, the wristband automatically triggers caregiver alarms if an Alzheimer's patient removes the device and plays scheduled voice reminders for medication and bedtime routines."
         ],
         "features": {
-            "Fall": "../assets/wristband/fall.png",
-            "GPS": "../assets/wristband/gps.png",
-            "SPO2": "../assets/wristband/oxygen.png",
-            "Heartbeat": "../assets/wristband/heartbeat.png",
-            "Reminder": "../assets/wristband/reminder.png",
-            "Geofence": "../assets/wristband/geofencing.png"
+            "Fall": "./assets/wristband/fall.png",
+            "GPS": "./assets/wristband/gps.png",
+            "SPO2": "./assets/wristband/oxygen.png",
+            "Heartbeat": "./assets/wristband/heartbeat.png",
+            "Reminder": "./assets/wristband/reminder.png",
+            "Geofence": "./assets/wristband/geofencing.png"
         },
-        "preview-img": ["./assets/wristband/1.jpg","./assets/wristband/2.jpg", "./assets/wristband/3.jpg"]
+        "preview-img": [
+            "./assets/wristband/1.jpg",
+            "./assets/wristband/2.jpg",
+            "./assets/wristband/3.jpg",
+            "./assets/wristband/4.jpg"
+        ]
     },
     "beacon": {
         "name": "Beacon",
         "overview": "A small Bluetooth beacon that tells the system when the wristband is near a key spot, like the bathroom.",
-        "main-img": "",
-        "price": 59999,
+        "main-img": "./assets/beacon/main-img.jpg",
+        "price": 89999,
         "description": [
             "Detects how far wristband is compare to beacon's place"
         ],
         "features": {
-            "BLE": "../assets/beacon.png"
+            "BLE": "./assets/beacon.png"
         },
-        "preview-img": []
+        "preview-img": [
+            "./assets/beacon/1.jpg",
+            "./assets/beacon/2.jpg"
+        ]
+    },
+
+    "combo1": {
+        "name": "Home Guardian",
+        "special-message": "Save up to 150k!",
+        "main-img": "./assets/combo1/main-img.jpg",
+        "price": 1749997,
+        "description": [
+            "This is a combo, includes: Home station + Kitchen device + Door device",
+            "Everything an elderly or Alzheimer's resident needs to stay safe indoors, in one box. The solar-backed Home Station sits at the centre, tracking temperature, humidity, air pressure, noise, rainfall and air quality with on-device AI, and links the other stations together over Bluetooth.",
+            "The Kitchen Device watches for open flames and gas leaks, while the Door Device spots obstacles and abnormal impacts at bedroom doorways to help prevent falls. Neither uses a camera, so the resident keeps full visual privacy.",
+            "Every hazard sounds a local alarm on site and is pushed through the hub to the Flutter app via MQTT. From there, caregivers can calibrate thresholds, toggle device power and silence alarms remotely, all for 150k less than buying the three devices separately."
+        ],
+        "features": {},
+        "preview-img": ["./assets/combo1/1.jpg", "./assets/combo1/2.jpg"]
+    },
+    "combo2": {
+        "name": "Fullset",
+        "special-message": "Save up to 220k!",
+        "main-img": "./assets/combo2/main-img.jpg",
+        "price": 3169995,
+        "description": [
+            "This is a combo, includes: Home station + Kitchen device + Door device + Wristband + Beacon",
+            "The complete HPiwf ecosystem, protecting your loved one both at home and on the go. It includes everything in Home Guardian: the solar-backed Home Station with its 6-in-1 environmental sensors and edge AI, the camera-free Kitchen Device for flame and gas-leak detection, and the Door Device for doorway obstacles and impacts.",
+            "The Wristband adds 24/7 health and location tracking (heart rate, SpO2, respiratory rate, GPS and geofencing) plus AI fall detection with up to 97% accuracy. It alerts caregivers instantly if an Alzheimer's patient removes it, and plays scheduled voice reminders for medication and bedtime.",
+            "The Beacon completes the set: placed near the bathroom, it lets the wristband know when it is close by, so the resident hears a reminder to take it off before water exposure. Every station reports to the same Flutter app, giving caregivers one view of the whole home, for 220k less than buying each device separately."
+        ],
+        "features": {},
+        "preview-img": ["./assets/combo2/1.jpg", "./assets/combo2/2.jpg"]
     }
 }
